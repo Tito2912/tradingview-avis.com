@@ -1,0 +1,67 @@
+---
+title: "Alertes TradingView : créer, régler et organiser ses alertes quand on débute"
+description: "Comment créer une alerte sur TradingView, choisir les bons paramètres et éviter de se noyer dans les notifications — guide pratique pour débutants."
+updatedAt: "2026-12-05"
+type: "guide"
+canonical: "/alertes-tradingview-guide-debutant"
+translationKey: "alertes-tradingview-guide-debutant"
+internalLinks:
+  - href: "/guide-tradingview"
+    anchor: "Guide TradingView complet"
+  - href: "/blog-tradingview"
+    anchor: "TradingView : guide complet (2025)"
+  - href: "/methodologie"
+    anchor: "Méthodologie : comment on évalue"
+---
+
+Une alerte TradingView, c'est une condition que vous définissez sur un graphique. Quand le marché la remplit, TradingView vous prévient : par notification dans le navigateur, par e-mail, ou via webhook si vous avez un plan qui le permet. L'idée est simple. La mise en pratique l'est un peu moins, surtout quand on découvre combien de paramètres existent et combien d'alertes périmées peuvent s'accumuler.
+
+## Créer une alerte : les deux chemins principaux
+
+Sur le graphique, vous pouvez créer une alerte de deux façons.
+
+La première : clic droit directement sur le graphique ou sur un niveau de prix que vous avez tracé. TradingView propose alors « Ajouter une alerte ». C'est le chemin le plus rapide pour poser une alerte sur un niveau horizontal précis, par exemple « si le prix touche 42 000 USD ».
+
+La deuxième : l'icône en forme de cloche dans la barre latérale droite (ou le raccourci Alt+A sur Windows, Option+A sur Mac). Ça ouvre le panneau de création complet, avec toutes les options visibles d'un coup.
+
+Les deux arrivent au même endroit. Utilisez le clic droit quand vous êtes déjà en train de travailler sur un niveau. Utilisez la cloche quand vous voulez créer une alerte sur un indicateur ou une condition croisée.
+
+## Les paramètres qui comptent vraiment
+
+**La condition**, c'est le cœur. Vous choisissez d'abord la source : le prix (clôture, haut, bas, cours actuel), ou un indicateur déjà posé sur votre graphique comme le RSI ou une moyenne mobile. Ensuite l'opérateur : « croise à la hausse », « croise à la baisse », « est supérieur à », etc. Enfin la valeur cible.
+
+Un exemple concret : RSI (14) sur le daily croise à la baisse 70. Ça signifie que l'alerte se déclenche au moment exact où le RSI passe sous 70 en venant de dessus, pas avant, pas après.
+
+**Le comportement de déclenchement** : c'est là que beaucoup se trompent au début. L'option « Une fois » déclenche l'alerte une seule fois puis l'expire. L'option « À chaque barre » la déclenche à la clôture de chaque bougie où la condition est vraie. L'option « Une fois par barre » la déclenche au plus une fois par bougie, à la première occurrence.
+
+Si vous posez une alerte « prix supérieur à 100 » avec le mode « À chaque barre » sur un graphique en 1 minute, vous recevrez une notification toutes les minutes tant que le prix reste au-dessus de 100. C'est rarement ce qu'on veut.
+
+**La date d'expiration** : par défaut, TradingView fixe une expiration (souvent deux mois). Pensez à l'ajuster si vous suivez un niveau sur le long terme. Et pensez surtout à supprimer les alertes périmées : elles encombrent le panneau et vous font perdre le fil.
+
+**Le message** : le champ texte est souvent laissé vide au début. C'est une erreur. Rédigez quelque chose de précis : « ETH/USD daily, RSI croise sous 70, vérifier contexte macro ». Quand la notification arrive à 23h, vous saurez exactement de quoi il s'agit sans rouvrir le graphique.
+
+## Ce qui ne fonctionne pas sans plan payant
+
+Le plan gratuit (Basic) limite le nombre d'alertes actives simultanément à 1. En pratique, c'est insuffisant pour suivre plusieurs actifs ou plusieurs conditions en même temps. Les plans Essential et au-dessus relèvent cette limite de façon significative, et les plans supérieurs ajoutent les webhooks (utiles si vous voulez connecter TradingView à un bot ou à un service externe).
+
+Les alertes sur les indicateurs custom en Pine Script peuvent aussi nécessiter un plan supérieur selon la complexité. Vérifiez votre plan avant de construire un système d'alertes élaboré : vous pourriez vous retrouver à devoir supprimer des alertes existantes pour en créer de nouvelles.
+
+## Organiser pour ne pas se noyer
+
+Dès que vous avez plus d'une dizaine d'alertes, le panneau devient difficile à lire. Quelques habitudes qui aident :
+
+- Nommez toujours l'alerte dans le champ « Nom de l'alerte » avec un format cohérent : `[ACTIF] [TIMEFRAME] [CONDITION]`. Par exemple : `BTC 1D RSI < 30`.
+- Faites le ménage chaque semaine. Une alerte sur un niveau que le prix a déjà franchi et dépassé depuis longtemps ne sert plus à rien. Supprimez-la.
+- Ne créez pas d'alerte pour « surveiller » — créez-en une pour « agir ». Si vous n'avez pas décidé ce que vous ferez quand l'alerte se déclenche, elle va juste générer du bruit.
+
+## Les canaux de notification
+
+TradingView peut vous alerter via la notification navigateur (desktop), l'application mobile, l'e-mail, et les webhooks. Vous pouvez activer plusieurs canaux pour la même alerte.
+
+Attention : les notifications navigateur ne fonctionnent que si l'onglet TradingView est ouvert. Pour une alerte que vous ne voulez vraiment pas rater, activez aussi le mobile ou l'e-mail.
+
+L'e-mail, en particulier, s'accumule vite si vos alertes sont configurées en mode « À chaque barre ». Certains utilisateurs se retrouvent avec des centaines d'e-mails par jour sans avoir compris pourquoi. Vérifiez le mode de déclenchement avant de cocher l'e-mail.
+
+---
+
+Avant de créer votre prochaine alerte, posez-vous une question simple : est-ce que je sais précisément ce que je ferai si elle se déclenche à 3h du matin ? Si la réponse est non, l'alerte n'est pas encore prête à être activée.
