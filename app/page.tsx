@@ -2,9 +2,10 @@ import Link from 'next/link';
 import type { Metadata } from 'next';
 import { getAllPages } from '@/lib/content';
 import { buildAlternatesForHome, getOgImage } from '@/lib/seo';
+import { pageTitle } from '@/lib/title';
 
 export const metadata: Metadata = {
-  title: 'Guides TradingView (2026) — tradingview-avis.com',
+  title: pageTitle('Guides TradingView (2026) — tradingview-avis.com'),
   description:
     'Guides pratiques TradingView : plans, limites, alertes, Pine Script et checklists pour choisir sans surprises. Contenu informatif.',
   alternates: buildAlternatesForHome('fr'),

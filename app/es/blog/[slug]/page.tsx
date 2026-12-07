@@ -4,6 +4,7 @@ import { ArticleLayout } from '@/components/ArticleLayout';
 import { getLocalizedBlogPost, getLocalizedBlogSlugs } from '@/lib/content';
 import { buildArticleJsonLd, buildBreadcrumbJsonLd } from '@/lib/schema';
 import { buildAlternatesForBlogPost, getOgImage } from '@/lib/seo';
+import { pageTitle } from '@/lib/title';
 
 export async function generateStaticParams() {
   const slugs = await getLocalizedBlogSlugs('es');
@@ -19,7 +20,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const alternates = await buildAlternatesForBlogPost({ lang: 'es', slug: post.slug, canonical });
 
   return {
-    title: post.title,
+    title: pageTitle(post.title),
     description: post.description,
     alternates,
     openGraph: {
