@@ -2,11 +2,12 @@ import type { Metadata } from 'next';
 import { BlogHub, type BlogHubPostCard } from '@/components/BlogHub';
 import { getAllPosts } from '@/lib/content';
 import { buildAlternatesForBlogIndex, getOgImage } from '@/lib/seo';
+import { pageTitle } from '@/lib/title';
 
 export const dynamic = 'force-static';
 
 export const metadata: Metadata = {
-  title: 'Blog TradingView 2025 — Guides, tutoriels & comparatifs',
+  title: pageTitle('Blog TradingView 2025 — Guides, tutoriels & comparatifs'),
   description:
     'Hub de contenus TradingView : guides pas à pas, tutoriels Pine Script, comparatifs, bonnes pratiques et cas d’usage. Recherchez parmi nos articles.',
   alternates: buildAlternatesForBlogIndex('fr'),

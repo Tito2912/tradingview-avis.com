@@ -4,6 +4,7 @@ import { ArticleLayout } from '@/components/ArticleLayout';
 import { getLocalizedPage, getLocalizedPageSlugs } from '@/lib/content';
 import { buildArticleJsonLd, buildBreadcrumbJsonLd } from '@/lib/schema';
 import { buildAlternatesForPage, getOgImage } from '@/lib/seo';
+import { pageTitle } from '@/lib/title';
 
 export async function generateStaticParams() {
   const slugs = await getLocalizedPageSlugs('de');
@@ -19,7 +20,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const alternates = await buildAlternatesForPage({ lang: 'de', slug: post.slug, canonical });
 
   return {
-    title: post.title,
+    title: pageTitle(post.title),
     description: post.description,
     alternates,
     openGraph: {
