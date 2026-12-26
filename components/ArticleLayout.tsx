@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { TableOfContents } from '@/components/TableOfContents';
 import { FAQ } from '@/components/FAQ';
 import { CTABox } from '@/components/CTABox';
+import { AffiliateDisclosure } from '@/components/AffiliateDisclosure';
 import type { Post } from '@/lib/types';
 
 type Locale = 'fr' | 'en' | 'es' | 'de';
@@ -61,6 +62,7 @@ export function ArticleLayout({ post }: { post: Post }) {
   const locale = localeFromCanonical(post.canonical);
   const showEtoroBanner = post.slug.toLowerCase().includes('etoro');
   const showTradingViewBanner = post.slug.toLowerCase().includes('tradingview');
+  const showAffiliateDisclosure = Boolean(post.hasAffiliateLinks) && post.slug !== 'bitpanda';
 
   return (
     <article className="article stack">
@@ -99,6 +101,8 @@ export function ArticleLayout({ post }: { post: Post }) {
               </ul>
             </section>
           ) : null}
+
+          {showAffiliateDisclosure ? <AffiliateDisclosure locale={locale} /> : null}
 
           {showEtoroBanner ? (
             <section aria-label="eToro banner" className="card">
