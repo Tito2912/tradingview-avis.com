@@ -299,6 +299,11 @@ async function getPostByFilePath({
   const { content: mdxSource, data } = matter(raw);
   const frontmatter = data as Frontmatter;
 
+  const affiliateLinkPattern = /rel\s*=\s*["'][^"']*\bsponsored\b[^"']*["']|aff_id=|awin1\.com|etoro\.com|bitpanda\.pxf\.io/i;
+  const ctaHref = frontmatter.cta?.buttonHref ?? '';
+  const hasAffiliateLinks =
+    affiliateLinkPattern.test(mdxSource) || affiliateLinkPattern.test(ctaHref);
+
   const compiled = await compileMDX({
     source: mdxSource,
     options: {
@@ -328,5 +333,6 @@ async function getPostByFilePath({
     faq: frontmatter.faq,
     headings,
     content: compiled.content,
+    hasAffiliateLinks,
   };
 }

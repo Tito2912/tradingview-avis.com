@@ -19,5 +19,6 @@ export type Post = {
   faq?: { q: string; a: string }[];
   headings: TocHeading[];
   content: ReactNode;
+  hasAffiliateLinks?: boolean;
 };
 
