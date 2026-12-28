@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { BlogHub, type BlogHubPostCard } from '@/components/BlogHub';
 import { AffiliateDisclosure } from '@/components/AffiliateDisclosure';
+import { RiskNotice } from '@/components/RiskNotice';
 import { getLocalizedBlogPosts } from '@/lib/content';
 import { buildAlternatesForBlogIndex, getOgImage } from '@/lib/seo';
 import { pageTitle } from '@/lib/title';
@@ -114,6 +115,7 @@ export default async function EnBlogPage() {
 
       <section className="card" aria-label="Call to action">
         <AffiliateDisclosure locale="en" />
+        <RiskNotice locale="en" />
         <h2>Ready to try TradingView?</h2>
         <p className="muted">
           Advanced charts, indicators, server alerts and broker integrations. New users: personal $15 promo code emailed after the first

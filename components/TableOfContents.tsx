@@ -1,7 +1,7 @@
 export type TocHeading = { id: string; text: string; level: number };
 
-export function TableOfContents({ headings }: { headings: TocHeading[] }) {
-  if (!headings?.length) return <p className="muted">(Sommaire indisponible)</p>;
+export function TableOfContents({ headings, emptyLabel }: { headings: TocHeading[]; emptyLabel: string }) {
+  if (!headings?.length) return <p className="muted">{emptyLabel}</p>;
 
   return (
     <ul>

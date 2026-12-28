@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { BlogHub, type BlogHubPostCard } from '@/components/BlogHub';
 import { AffiliateDisclosure } from '@/components/AffiliateDisclosure';
+import { RiskNotice } from '@/components/RiskNotice';
 import { getLocalizedBlogPosts } from '@/lib/content';
 import { buildAlternatesForBlogIndex, getOgImage } from '@/lib/seo';
 import { pageTitle } from '@/lib/title';
@@ -114,6 +115,7 @@ export default async function DeBlogPage() {
 
       <section className="card" aria-label="Aufruf zur Aktion">
         <AffiliateDisclosure locale="de" />
+        <RiskNotice locale="de" />
         <h2>Bereit, TradingView zu versuchen?</h2>
         <p className="muted">
           Erweiterte Diagramme, Indikatoren, Server-Alarme und Broker-Integrationen. Neue Nutzer: persönlicher 15-$-Promo-Code per E-Mail

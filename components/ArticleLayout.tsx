@@ -3,6 +3,7 @@ import { TableOfContents } from '@/components/TableOfContents';
 import { FAQ } from '@/components/FAQ';
 import { CTABox } from '@/components/CTABox';
 import { AffiliateDisclosure } from '@/components/AffiliateDisclosure';
+import { RiskNotice } from '@/components/RiskNotice';
 import type { Post } from '@/lib/types';
 
 type Locale = 'fr' | 'en' | 'es' | 'de';
@@ -19,6 +20,16 @@ function localeFromCanonical(canonical?: string): Locale {
   if (/^\/de(\/|$)/.test(pathname)) return 'de';
   return 'fr';
 }
+
+const LABELS: Record<
+  Locale,
+  { jump: string; quick: string; next: string; toc: string; noToc: string; updated: string; dateLocale: string; tradingview: string }
+> = {
+  fr: { jump: 'Aller à', quick: 'Réponse rapide', next: 'À lire ensuite', toc: 'Sur cette page', noToc: '(Sommaire indisponible)', updated: 'MAJ', dateLocale: 'fr-FR', tradingview: 'Ouvrir TradingView (bannière sponsorisée)' },
+  en: { jump: 'Jump to', quick: 'Quick answer', next: 'Read next', toc: 'On this page', noToc: '(No table of contents)', updated: 'Updated', dateLocale: 'en-GB', tradingview: 'Open TradingView (sponsored banner)' },
+  es: { jump: 'Ir a', quick: 'Respuesta rápida', next: 'Para seguir leyendo', toc: 'En esta página', noToc: '(Índice no disponible)', updated: 'Actualizado', dateLocale: 'es-ES', tradingview: 'Abrir TradingView (banner patrocinado)' },
+  de: { jump: 'Springe zu', quick: 'Kurzantwort', next: 'Weiterlesen', toc: 'Auf dieser Seite', noToc: '(Kein Inhaltsverzeichnis)', updated: 'Aktualisiert', dateLocale: 'de-DE', tradingview: 'TradingView öffnen (gesponsertes Banner)' },
+};
 
 const ETORO_BANNERS: Record<
   Locale,
@@ -60,6 +71,7 @@ const ETORO_BANNERS: Record<
 
 export function ArticleLayout({ post }: { post: Post }) {
   const locale = localeFromCanonical(post.canonical);
+  const t = LABELS[locale];
   const showEtoroBanner = post.slug.toLowerCase().includes('etoro');
   const showTradingViewBanner = post.slug.toLowerCase().includes('tradingview');
   const showAffiliateDisclosure = Boolean(post.hasAffiliateLinks) && post.slug !== 'bitpanda';
@@ -70,14 +82,14 @@ export function ArticleLayout({ post }: { post: Post }) {
         <div className="badges">
           <span className="badge">{post.type.toUpperCase()}</span>
           {post.primaryKeyword ? <span className="badge">KW: {post.primaryKeyword}</span> : null}
-          {post.updatedAt ? <span className="badge">MAJ: {new Date(post.updatedAt).toLocaleDateString('fr-FR')}</span> : null}
+          {post.updatedAt ? <span className="badge">{t.updated}: {new Date(post.updatedAt).toLocaleDateString(t.dateLocale)}</span> : null}
         </div>
         <h1>{post.title}</h1>
         <p className="lede">{post.description}</p>
 
         {post.jumpLinks?.length ? (
           <div className="card">
-            <strong>Aller à</strong>
+            <strong>{t.jump}</strong>
             <ul className="list">
               {post.jumpLinks.map((j) => (
                 <li key={j.href}>
@@ -92,8 +104,8 @@ export function ArticleLayout({ post }: { post: Post }) {
       <div className="article-grid">
         <div className="stack">
           {post.quickAnswer?.length ? (
-            <section aria-label="Réponse rapide" className="card">
-              <strong>Réponse rapide</strong>
+            <section aria-label={t.quick} className="card">
+              <strong>{t.quick}</strong>
               <ul className="list">
                 {post.quickAnswer.map((x) => (
                   <li key={x}>{x}</li>
@@ -103,6 +115,7 @@ export function ArticleLayout({ post }: { post: Post }) {
           ) : null}
 
           {showAffiliateDisclosure ? <AffiliateDisclosure locale={locale} /> : null}
+          {showAffiliateDisclosure || showTradingViewBanner ? <RiskNotice locale={locale} /> : null}
 
           {showEtoroBanner ? (
             <section aria-label="eToro banner" className="card">
@@ -128,7 +141,7 @@ export function ArticleLayout({ post }: { post: Post }) {
           {showTradingViewBanner ? (
             <section aria-label="TradingView banner" className="card">
               <a
-                aria-label="Ouvrir TradingView (bannière sponsorisée)"
+                aria-label={t.tradingview}
                 href="https://www.awin1.com/cread.php?s=4612099&v=117793&q=590384&r=2738708"
                 rel="sponsored nofollow noopener noreferrer"
                 target="_blank"
@@ -163,7 +176,7 @@ export function ArticleLayout({ post }: { post: Post }) {
 
           {post.internalLinks?.length ? (
             <section className="card">
-              <h2 id="next-steps">À lire ensuite</h2>
+              <h2 id="next-steps">{t.next}</h2>
               <ul className="list">
                 {post.internalLinks.map((l) => (
                   <li key={l.href}>
@@ -175,10 +188,10 @@ export function ArticleLayout({ post }: { post: Post }) {
           ) : null}
         </div>
 
-        <aside aria-label="Table of contents" className="article-toc">
+        <aside aria-label={t.toc} className="article-toc">
           <div className="card">
-            <strong>Sur cette page</strong>
-            <TableOfContents headings={post.headings} />
+            <strong>{t.toc}</strong>
+            <TableOfContents emptyLabel={t.noToc} headings={post.headings} />
           </div>
         </aside>
       </div>
