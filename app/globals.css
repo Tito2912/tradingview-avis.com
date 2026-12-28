@@ -767,6 +767,10 @@ pre {
   gap: var(--space-20);
 }
 
+.article-grid > * {
+  min-width: 0;
+}
+
 @media (min-width: 980px) {
   .article-grid {
     grid-template-columns: 2fr 1fr;
