@@ -829,6 +829,7 @@ pre {
   padding: 14px;
   box-shadow: var(--shadow-md);
   display: flex;
+  flex-wrap: wrap;
   gap: 14px;
   align-items: center;
   justify-content: space-between;
@@ -836,6 +837,7 @@ pre {
 }
 
 .cookie-banner p {
+  flex: 1 1 320px;
   margin: 0;
   color: var(--muted);
   font-size: 14px;
@@ -846,8 +848,14 @@ pre {
 }
 
 .cookie-actions {
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
-  flex-wrap: wrap;
-  justify-content: flex-end;
+  width: min(100%, 328px);
+}
+
+.cookie-actions .btn--primary {
+  --btn-bg: linear-gradient(180deg, #276fef, var(--brand-600));
+  min-height: 44px;
+  overflow-wrap: anywhere;
 }
